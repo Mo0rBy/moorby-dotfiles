@@ -69,3 +69,6 @@ claude/_report/
 
 !hypr
 !hypr/**
+
+!waybar
+!waybar/**
