@@ -26,6 +26,8 @@ return {
     { "<leader>gp", "<cmd>Octo pr list<CR>", mode = "n", desc = "PRs in current repo" },
     { "<leader>gi", "<cmd>Octo issue list<CR>", mode = "n", desc = "Issues in current repo" },
     { "<leader>gr", "<cmd>Octo review start<CR>", mode = "n", desc = "Start PR review" },
+    { "<leader>gc", "<cmd>Octo review browse<CR>", mode = "n", desc = "Browse PR as a review (no pending review)" },
+    { "<leader>gd", "<cmd>Octo pr diff<CR>", mode = "n", desc = "PR unified diff (no review)" },
 
     { "<leader>gP/", prompt_search("is:pr is:open "), mode = "n", desc = "PR search (any repo, GitHub syntax)" },
     { "<leader>gPm", search("is:pr is:open author:@me"), mode = "n", desc = "My open PRs (all repos)" },
