@@ -12,7 +12,7 @@ return {
   automatically_reload_config = true,
 
   -- colors
-  color_scheme = "Tokyo Night Storm",
+  color_scheme = "Tokyo Night",
 
   --font
   font = wezterm.font("Cousine Nerd Font Mono"),
