@@ -49,4 +49,4 @@ When adding or removing a Neovim plugin, update the matching category list in `R
 
 ## Theming
 
-Tokyonight (Moon variant) is the shared colourscheme across Neovim, WezTerm, tmux, k9s, and yazi. Match it when configuring a new tool.
+Tokyonight (Night variant) is the shared colourscheme across Neovim, WezTerm, tmux, k9s, and yazi. Match it when configuring a new tool.
