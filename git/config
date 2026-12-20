@@ -6,8 +6,12 @@
 [gpg]
 	format = ssh
 [gpg "ssh"]
+	# Linux (Arch) path to 1Password's signer; macOS overrides it in macos.gitconfig
 	program = /opt/1Password/op-ssh-sign
 	allowedSignersFile = ~/.ssh/allowed_signers
+# git has no OS condition, so match repos under the macOS home root (/Users/)
+[includeIf "gitdir:/Users/"]
+	path = macos.gitconfig
 [commit]
 	gpgsign = true
 [tag]
