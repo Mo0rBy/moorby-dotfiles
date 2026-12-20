@@ -58,6 +58,12 @@ Next, symlink the `.zshenv` file: (this command assumes that this repo is cloned
 
     This repository has a git submodule for the oh-my-zsh repository and the included `.zshrc` has a line telling ZSH where the oh-my-zsh installation is located so there is no need to install it separately.
 
+3. Put anything specific to one machine in `zsh/.zshenv.local`, which `.zshenv` sources and git ignores.
+For example, on a machine without administrator access where Homebrew lives in the home folder:
+    ```sh
+      export HOMEBREW_PREFIX="$HOME/.local/Homebrew"
+    ```
+
 ## Tmux
 
 I use my terminal ALL the time. [Tmux](https://github.com/tmux/tmux) helps me to increase my productivity when in my terminal. The primary utility of Tmux is that it allows me to quickly switch between Neovim and a CLI terminal window.
