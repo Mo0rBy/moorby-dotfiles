@@ -10,7 +10,7 @@ Personal dotfiles, cloned directly to `~/.config` (`$XDG_CONFIG_HOME`). There is
 
 `.gitignore` ignores everything at the root (`/*`) and then re-includes specific directories with `!dir/` and `!dir/**`. A new top-level directory or file is invisible to git until a matching unignore entry is added to `.gitignore`. Anything matching `**/*.local` is never committed: machine-specific overrides live there (for example `zsh/.zshenv.local`, which `.zshenv` sources if present). `brewfiles/work.Brewfile` and `nvim/lazy-lock.json` are also ignored.
 
-Third-party code is pulled in as shallow git submodules (see `.gitmodules`): oh-my-zsh, powerlevel10k, tpm, and the yazi tokyo-night flavor. Do not edit files inside them.
+Third-party code is pulled in as shallow git submodules (see `.gitmodules`): oh-my-zsh, powerlevel10k, tpm, and the yazi tokyo-night flavor. Do not edit files inside them. oh-my-zsh's own auto-update is disabled; `scripts/macos/update.sh` moves every submodule to its upstream tip, and the resulting gitlink changes are committed by hand.
 
 ```sh
 git submodule update --init --recursive
@@ -21,7 +21,7 @@ git submodule update --init --recursive
 ```sh
 nvim --headless "+Lazy! sync" +qa                 # install/update Neovim plugins
 brew bundle install --file=brewfiles/<name>.Brewfile
-scripts/macos/update.sh                            # brew update/upgrade, Lazy sync, macOS update
+scripts/macos/update.sh                            # brew, gh extensions, dotfiles submodules, Lazy sync, macOS update
 pre-commit run --all-files                         # regenerates the README table of contents (markdown-toc)
 ```
 
