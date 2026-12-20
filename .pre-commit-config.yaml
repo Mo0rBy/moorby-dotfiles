@@ -1,5 +1,10 @@
+default_language_version:
+  # pre-commit ignores mise's shims and would download the newest node, which can be an unparseable prerelease
+  node: system
 repos:
   - repo: https://github.com/Lucas-C/pre-commit-hooks-nodejs
     rev: v1.1.2
     hooks:
       - id: markdown-toc
+        # CLAUDE.md mentions the toc marker in prose, which the hook would expand
+        files: ^README\.md$
