@@ -13,7 +13,8 @@ export ZSH="$XDG_CONFIG_HOME/zsh/.oh-my-zsh"
 
 # Required for HomeBrew to work correctly
 # Needs to be executed early on for terminal enviornment to launch and work correctly
-eval "$(/opt/homebrew/bin/brew shellenv)"
+# Set HOMEBREW_PREFIX in .zshenv.local on a machine where Homebrew is not in /opt/homebrew
+eval "$("${HOMEBREW_PREFIX:-/opt/homebrew}/bin/brew" shellenv)"
 
 # Set name of the theme to load --- if set to "random", it will
 # load a random theme each time oh-my-zsh is loaded, in which case,
