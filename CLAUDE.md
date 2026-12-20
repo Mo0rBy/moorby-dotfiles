@@ -6,6 +6,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Personal dotfiles, cloned directly to `~/.config` (`$XDG_CONFIG_HOME`). There is no build or test suite. Changes take effect when the relevant tool reloads its config.
 
+## Worktrees
+
+The `~/.config` checkout is the live config, and several agents may work in this repository at once. Make every change to a tracked file in a separate worktree on its own branch (`git worktree add <path outside ~/.config> -b <branch> origin/main`), never in the `~/.config` checkout. Before you create one, read `git worktree list` and reuse the worktree that already holds the branch. Touch the `~/.config` checkout only when asked to, for example to pull `main`, and for machine-only files that no branch carries, such as `zsh/.zshenv.local`.
+
 ## Tracking model
 
 `.gitignore` ignores everything at the root (`/*`) and then re-includes specific directories with `!dir/` and `!dir/**`. A new top-level directory or file is invisible to git until a matching unignore entry is added to `.gitignore`. Anything matching `**/*.local` is never committed: machine-specific overrides live there (for example `zsh/.zshenv.local`, which `.zshenv` sources if present). `brewfiles/work.Brewfile` and `nvim/lazy-lock.json` are also ignored.
