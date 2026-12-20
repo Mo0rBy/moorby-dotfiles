@@ -52,6 +52,8 @@ brewfiles/work.Brewfile
 # unignore Claude Code settings
 !claude/
 !claude/**
+claude/_proposed/
+claude/_report/
 
 # ignore anything ending in '.local'
 # this means that the file is for the local system only and should not be committed
