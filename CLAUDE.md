@@ -55,4 +55,6 @@ Tokyonight (Night variant) is the shared colourscheme across Neovim, WezTerm, tm
 
 `~/.claude/settings.json` is generated: `claude/apply.sh` deep-merges `claude/settings.json` (shared) with `claude/settings.local.json` (this machine, ignored by git). Edit the source files, never the generated one.
 
+Listing a plugin in `enabledPlugins` does not install it, so `apply.sh` adds every GitHub marketplace in `extraKnownMarketplaces` and installs every enabled plugin; the tokyo-night theme only resolves once its plugin is installed. Plugin options go in `pluginConfigs` (Ponytail's webhook options stay empty on purpose, so Claude Code reports them as unset). Plugins cannot set `statusLine`, so `claude/settings.json` points it at claude-hud's launcher, and `apply.sh` copies the launcher out of the plugin cache instead of running `/hud`, which would edit the generated file.
+
 `claude/CLAUDE.md` holds the rules every Claude Code session follows on every machine. `apply.sh` adds an `@~/.config/claude/CLAUDE.md` import to `~/.claude/CLAUDE.md`, which otherwise stays local to the machine.

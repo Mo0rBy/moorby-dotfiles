@@ -27,10 +27,37 @@ if [ -f "$target" ]; then
   fi
 fi
 
-mkdir -p "$(dirname "$target")"
-printf '%s\n' "$merged" > "$target"
-cp "$target" "$applied"
+write() {
+  mkdir -p "$(dirname "$target")"
+  printf '%s\n' "$merged" > "$target"
+  cp "$target" "$applied"
+}
+write
 echo "Wrote $target"
+
+# enabledPlugins only switches plugins on; Claude Code never installs them, so install them here.
+# Both commands do nothing when the marketplace or plugin is already there.
+if command -v claude >/dev/null 2>&1; then
+  for repo in $(jq -r '.extraKnownMarketplaces[].source | select(.source == "github") | .repo' <<<"$merged"); do
+    claude plugin marketplace add "$repo" >/dev/null
+  done
+  for plugin in $(jq -r '.enabledPlugins | to_entries[] | select(.value) | .key' <<<"$merged"); do
+    claude plugin install "$plugin" --scope user >/dev/null
+  done
+else
+  echo "claude is not on PATH, so no plugins were installed." >&2
+fi
+# The first claude run migrates settings (for example "opus" to "opus[1m]"); keep the dotfiles' values.
+write
+
+# statusLine runs claude-hud's launcher, which /hud would normally copy out of the plugin cache.
+hud="$(ls -d "$HOME"/.claude/plugins/cache/claude-hud/claude-hud/*/ 2>/dev/null | sort -V | tail -1)"
+if [ -n "$hud" ]; then
+  mkdir -p "$HOME/.claude/plugins/claude-hud"
+  cp "${hud}scripts/statusline.mjs" "$HOME/.claude/plugins/claude-hud/statusline.mjs"
+else
+  echo "claude-hud is not installed, so the status line has nothing to run." >&2
+fi
 
 # The machine's own ~/.claude/CLAUDE.md stays local; it only gains an import of the shared rules.
 memory="$HOME/.claude/CLAUDE.md"

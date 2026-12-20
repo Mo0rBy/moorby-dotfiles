@@ -51,5 +51,9 @@
     "mode": "hold"
   },
   "voiceEnabled": true,
-  "theme": "custom:tokyo-night:tokyo-night-ansi"
+  "theme": "custom:tokyo-night:tokyo-night-ansi",
+  "statusLine": {
+    "type": "command",
+    "command": "exec node \"${CLAUDE_CONFIG_DIR:-$HOME/.claude}/plugins/claude-hud/statusline.mjs\""
+  }
 }
