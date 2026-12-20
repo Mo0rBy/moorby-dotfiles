@@ -29,7 +29,7 @@ The README has a `<!-- toc -->` block maintained by the `markdown-toc` pre-commi
 
 ## Shell bootstrap
 
-`~/.zshenv` is a symlink to `zsh/.zshenv`, which sets `XDG_CONFIG_HOME`, points `ZDOTDIR` at `zsh/` and `GIT_CONFIG` at `git/config`. All other zsh config is loaded from `zsh/`. `zsh/.zshrc` uses oh-my-zsh from the submodule with the powerlevel10k theme (`zsh/.p10k.zsh`).
+`~/.zshenv` is a symlink to `zsh/.zshenv`, which sets `XDG_CONFIG_HOME` and points `ZDOTDIR` at `zsh/`. All other zsh config is loaded from `zsh/`. `zsh/.zshrc` uses oh-my-zsh from the submodule with the powerlevel10k theme (`zsh/.p10k.zsh`).
 
 Shell startup time has been deliberately optimised. Preserve these patterns when editing `.zshrc`:
 - `nvm` and `pyenv` are lazy stubs that load the real tool on first call; mise (`mise/`) is the actual version manager for node and python.
