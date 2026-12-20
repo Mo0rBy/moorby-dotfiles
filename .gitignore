@@ -49,9 +49,14 @@ brewfiles/work.Brewfile
 !yazi
 !yazi/**
 
+# unignore Claude Code settings
+!claude/
+!claude/**
+
 # ignore anything ending in '.local'
 # this means that the file is for the local system only and should not be committed
 **/*.local
+**/*.local.json
 
 # unignore git directory
 !git/

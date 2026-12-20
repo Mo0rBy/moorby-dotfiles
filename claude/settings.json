@@ -1,0 +1,55 @@
+{
+  "attribution": {
+    "commit": ""
+  },
+  "permissions": {
+    "deny": [
+      "Read(//**/.env)",
+      "Read(//**/mise.local.toml)",
+      "Read(~/.aws/credentials)"
+    ]
+  },
+  "model": "opus",
+  "env": {
+    "CLAUDE_CODE_SHELL": "/bin/bash"
+  },
+  "enabledPlugins": {
+    "claude-hud@claude-hud": true,
+    "ponytail@ponytail": true,
+    "tokyo-night@claude-themes": true
+  },
+  "extraKnownMarketplaces": {
+    "claude-hud": {
+      "source": {
+        "source": "github",
+        "repo": "jarrodwatts/claude-hud"
+      }
+    },
+    "ponytail": {
+      "source": {
+        "source": "github",
+        "repo": "DietrichGebert/ponytail"
+      }
+    },
+    "claude-themes": {
+      "source": {
+        "source": "github",
+        "repo": "matcra587/claude-themes"
+      }
+    }
+  },
+  "pluginConfigs": {
+    "ponytail@ponytail": {
+      "options": {
+        "ledger": true,
+        "sendNames": true
+      }
+    }
+  },
+  "voice": {
+    "enabled": true,
+    "mode": "hold"
+  },
+  "voiceEnabled": true,
+  "theme": "custom:tokyo-night:tokyo-night-ansi"
+}

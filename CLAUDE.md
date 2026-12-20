@@ -49,4 +49,8 @@ When adding or removing a Neovim plugin, update the matching category list in `R
 
 ## Theming
 
-Tokyonight (Night variant) is the shared colourscheme across Neovim, WezTerm, tmux, k9s, and yazi. Match it when configuring a new tool.
+Tokyonight (Night variant) is the shared colourscheme across Neovim, WezTerm, tmux, k9s, yazi and Claude Code. Match it when configuring a new tool.
+
+## Claude Code settings
+
+`~/.claude/settings.json` is generated: `claude/apply.sh` deep-merges `claude/settings.json` (shared) with `claude/settings.local.json` (this machine, ignored by git). Edit the source files, never the generated one.
