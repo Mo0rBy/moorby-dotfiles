@@ -51,7 +51,7 @@ fi
 write
 
 # statusLine runs claude-hud's launcher, which /hud would normally copy out of the plugin cache.
-hud="$(ls -d "$HOME"/.claude/plugins/cache/claude-hud/claude-hud/*/ 2>/dev/null | sort -V | tail -1)"
+hud="$(ls -d "$HOME"/.claude/plugins/cache/claude-hud/claude-hud/*/ 2>/dev/null | sort -V | tail -1 || true)"
 if [ -n "$hud" ]; then
   mkdir -p "$HOME/.claude/plugins/claude-hud"
   cp "${hud}scripts/statusline.mjs" "$HOME/.claude/plugins/claude-hud/statusline.mjs"
