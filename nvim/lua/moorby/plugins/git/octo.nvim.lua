@@ -14,6 +14,33 @@ local function prompt_search(default)
   end
 end
 
+local personal_token
+
+-- Repos cloned via the github.com-personal SSH alias use the personal gh account; anything else uses gh's active account.
+local function gh_env()
+  local remote = vim.system({ "git", "remote", "get-url", "origin" }, { text = true }):wait()
+  if remote.code ~= 0 or not remote.stdout:find("github.com-personal", 1, true) then
+    return {}
+  end
+  if not personal_token then
+    local res = vim.system({ "gh", "auth", "token", "--user", "Mo0rBy" }, { text = true }):wait()
+    if res.code ~= 0 then
+      vim.notify("gh auth token --user Mo0rBy failed: " .. res.stderr, vim.log.levels.ERROR)
+      return {}
+    end
+    personal_token = vim.trim(res.stdout)
+  end
+  return { GH_TOKEN = personal_token }
+end
+
+local function switch_account()
+  vim.system({ "gh", "auth", "switch" }, { text = true }, function(res)
+    vim.schedule(function()
+      vim.notify(vim.trim(res.stderr .. res.stdout), res.code == 0 and vim.log.levels.INFO or vim.log.levels.ERROR)
+    end)
+  end)
+end
+
 return {
   "pwntester/octo.nvim",
   cmd = "Octo",
@@ -37,10 +64,13 @@ return {
     { "<leader>gPM", search("is:pr is:open mentions:@me"), mode = "n", desc = "Mentioning me (all repos)" },
     { "<leader>gI/", prompt_search("is:issue is:open "), mode = "n", desc = "Issue search (any repo, GitHub syntax)" },
     { "<leader>gIm", search("is:issue is:open assignee:@me"), mode = "n", desc = "My open issues (all repos)" },
+    { "<leader>gA", switch_account, mode = "n", desc = "Toggle active gh account (work/personal)" },
   },
   opts = {
     picker = "snacks",
     enable_builtin = true,
+    ssh_aliases = { ["github.com-personal"] = "github.com" },
+    gh_env = gh_env,
   },
   config = function(_, opts)
     require("octo").setup(opts)
