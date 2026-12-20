@@ -23,3 +23,12 @@
 # https://difftastic.wilfred.me.uk/git.html
 [diff]
 	external = difft
+[core]
+	eol = lf
+	autocrlf = false
+[fsck]
+	zeroPaddedFilemode = ignore
+[fetch "fsck"]
+	zeroPaddedFilemode = ignore
+[receive "fsck"]
+	zeroPaddedFilemode = ignore
