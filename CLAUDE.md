@@ -61,5 +61,7 @@ Listing a plugin in `enabledPlugins` does not install it, so `apply.sh` adds eve
 
 The defaults are keyed, so a workspace, repository or `CLAUDE.local.md` can override one key at a time. `claude/CLAUDE.md` explains the layers and holds the invariants. `claude/rules/` defines each key in one file, `claude/skills/` and `claude/commands/` hold the procedures, and `claude/templates/` holds skeletons for new override files. `claude/OVERRIDES.md` lists every key for people and is never loaded. When you add or change a key, update its rules file and `OVERRIDES.md` in the same change.
 
+Claude Code reads rules, commands and skills only from `~/.claude`, so `apply.sh` links `claude/rules/`, `claude/commands/` and each skill in `claude/skills/` there, pointing at `~/.config/claude`. It moves anything else already at a target into `~/.claude/backups/dotfiles-<timestamp>/` first. Skills are linked one by one, so skills that stay local to a machine sit beside them in `~/.claude/skills/`.
+
 ### Override: git.commit-format
 A plain imperative subject in lower case, with no type, scope or ticket, for example `share Claude rules across machines`. Subject line only.
