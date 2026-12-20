@@ -77,7 +77,9 @@ zstyle ':omz:update' mode disabled  # updated from scripts/macos/update.sh, see 
 # HIST_STAMPS="mm/dd/yyyy"
 
 # Would you like to use another custom folder than $ZSH/custom?
-# ZSH_CUSTOM=/path/to/new-custom-folder
+# Use zsh/custom in this repo (holds the powerlevel10k submodule) instead of the
+# custom folder inside the oh-my-zsh submodule
+ZSH_CUSTOM="$XDG_CONFIG_HOME/zsh/custom"
 
 # Which plugins would you like to load?
 # Standard plugins can be found in $ZSH/plugins/
