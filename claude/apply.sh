@@ -66,3 +66,29 @@ if ! grep -qxF "$import" "$memory" 2>/dev/null; then
   printf '\n%s\n' "$import" >> "$memory"
   echo "Added $import to $memory"
 fi
+
+# Rules, commands and skills load only from ~/.claude, so link them there. Point at ~/.config, like the import, not at
+# the checkout that runs this, so a run from a worktree cannot leave links into it. Skills are linked one by one,
+# because ~/.claude/skills also holds skills that stay local to the machine.
+src="${XDG_CONFIG_HOME:-$HOME/.config}/claude"
+backups="$HOME/.claude/backups/dotfiles-$(date +%Y%m%dT%H%M%S)"
+link() {
+  local from="$1" to="$2"
+  if [ -L "$to" ] && [ "$(readlink "$to")" = "$from" ]; then
+    return
+  fi
+  if [ -e "$to" ] || [ -L "$to" ]; then
+    mkdir -p "$backups"
+    mv "$to" "$backups/"
+    echo "Moved $to to $backups"
+  fi
+  mkdir -p "$(dirname "$to")"
+  ln -s "$from" "$to"
+  echo "Linked $to"
+}
+link "$src/rules" "$HOME/.claude/rules"
+link "$src/commands" "$HOME/.claude/commands"
+for skill in "$src"/skills/*/; do
+  skill="${skill%/}"
+  link "$skill" "$HOME/.claude/skills/$(basename "$skill")"
+done
