@@ -176,6 +176,22 @@ This one is pretty easy!
 Just install K9s using your preferred method and it will automatically be setup to read it's config file inside the `$XDG_CONFIG_HOME/k9s` directory.
 It really is as simple as that!
 
+## Git
+
+`git/config` holds my personal defaults: name, email and SSH commit signing.
+Git reads it from `$XDG_CONFIG_HOME/git/config` on its own, so there is nothing to symlink.
+
+To override it on one machine, such as a work laptop, put the settings in `~/.gitconfig`.
+Git reads that file after this one, so its values win.
+To override settings only for some directories, add an `includeIf` to `~/.gitconfig`:
+
+```gitconfig
+[includeIf "gitdir:~/work/"]
+    path = ~/.gitconfig-work
+```
+
+`git config --global` writes to `~/.gitconfig` once it exists, so machine-specific settings stay out of this repo.
+
 ## Extra CLI Tools
 
 Here is a list with the links to the relevant Github pages for CLI tools that I like to use in my setup.
