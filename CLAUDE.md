@@ -57,4 +57,9 @@ Tokyonight (Night variant) is the shared colourscheme across Neovim, WezTerm, tm
 
 Listing a plugin in `enabledPlugins` does not install it, so `apply.sh` adds every GitHub marketplace in `extraKnownMarketplaces` and installs every enabled plugin; the tokyo-night theme only resolves once its plugin is installed. Plugin options go in `pluginConfigs` (Ponytail's webhook options stay empty on purpose, so Claude Code reports them as unset). Plugins cannot set `statusLine`, so `claude/settings.json` points it at claude-hud's launcher, and `apply.sh` copies the launcher out of the plugin cache instead of running `/hud`, which would edit the generated file.
 
-`claude/CLAUDE.md` holds the rules every Claude Code session follows on every machine. `apply.sh` adds an `@~/.config/claude/CLAUDE.md` import to `~/.claude/CLAUDE.md`, which otherwise stays local to the machine.
+`claude/CLAUDE.md` holds the global defaults every Claude Code session follows on every machine. `apply.sh` adds an `@~/.config/claude/CLAUDE.md` import to `~/.claude/CLAUDE.md`, which otherwise stays local to the machine.
+
+The defaults are keyed, so a workspace, repository or `CLAUDE.local.md` can override one key at a time. `claude/CLAUDE.md` explains the layers and holds the invariants. `claude/rules/` defines each key in one file, `claude/skills/` and `claude/commands/` hold the procedures, and `claude/templates/` holds skeletons for new override files. `claude/OVERRIDES.md` lists every key for people and is never loaded. When you add or change a key, update its rules file and `OVERRIDES.md` in the same change.
+
+### Override: git.commit-format
+A plain imperative subject in lower case, with no type, scope or ticket, for example `share Claude rules across machines`. Subject line only.
