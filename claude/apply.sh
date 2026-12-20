@@ -31,3 +31,11 @@ mkdir -p "$(dirname "$target")"
 printf '%s\n' "$merged" > "$target"
 cp "$target" "$applied"
 echo "Wrote $target"
+
+# The machine's own ~/.claude/CLAUDE.md stays local; it only gains an import of the shared rules.
+memory="$HOME/.claude/CLAUDE.md"
+import="@~/.config/claude/CLAUDE.md"
+if ! grep -qxF "$import" "$memory" 2>/dev/null; then
+  printf '\n%s\n' "$import" >> "$memory"
+  echo "Added $import to $memory"
+fi
