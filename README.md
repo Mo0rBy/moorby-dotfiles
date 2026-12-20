@@ -22,6 +22,7 @@ This repository contains files relevant to my development environment and other 
     + [Other (no parent folder)](#other-no-parent-folder)
 - [K9s](#k9s)
   * [Setup](#setup-2)
+- [Git](#git-1)
 - [Extra CLI Tools](#extra-cli-tools)
 - [Custom Scripts](#custom-scripts)
 
