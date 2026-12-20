@@ -59,6 +59,9 @@ else
   echo "claude-hud is not installed, so the status line has nothing to run." >&2
 fi
 
+# claude-hud is the only status display; ponytail's band reads this flag and stays hidden, its skills still load.
+printf 'off\n' > "$HOME/.claude/.ponytail-band"
+
 # The machine's own ~/.claude/CLAUDE.md stays local; it only gains an import of the shared rules.
 memory="$HOME/.claude/CLAUDE.md"
 import="@~/.config/claude/CLAUDE.md"
