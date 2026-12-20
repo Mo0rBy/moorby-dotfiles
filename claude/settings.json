@@ -16,7 +16,8 @@
   "enabledPlugins": {
     "claude-hud@claude-hud": true,
     "ponytail@ponytail": true,
-    "tokyo-night@claude-themes": true
+    "tokyo-night@claude-themes": true,
+    "asd-ste100@asd-ste100-skill": true
   },
   "extraKnownMarketplaces": {
     "claude-hud": {
@@ -35,6 +36,12 @@
       "source": {
         "source": "github",
         "repo": "matcra587/claude-themes"
+      }
+    },
+    "asd-ste100-skill": {
+      "source": {
+        "source": "github",
+        "repo": "danyuchn/asd-ste100-skill"
       }
     }
   },

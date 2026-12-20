@@ -76,7 +76,7 @@ Layers: W workspace `CLAUDE.md`, R repository `CLAUDE.md`, L `CLAUDE.local.md`.
 
 | Key | Default | Description | Layer | Example override |
 | --- | --- | --- | --- | --- |
-| tooling.cli-over-scripts | A standard CLI tool before a script: `jq`, `yq`, `rg` or `grep`, `sed` or `awk`; never Python for one-off work | Commands Claude runs | R | "(extends) `xmlstarlet` for the XML files here." |
+| tooling.cli-over-scripts | A standard CLI tool before a script: `jq`, `yq`, `rg` or `grep`, `sed` or `awk`; never Python for one-off work; a tool a skill ships is allowed | Commands Claude runs | R | "(extends) `xmlstarlet` for the XML files here." |
 
 ## comms.* (`rules/comms.md`)
 

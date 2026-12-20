@@ -68,7 +68,7 @@ Rules, all loaded at start:
 | `rules/comms.md` | `comms.*` |
 | `rules/paths.md` | `paths.*` |
 
-Skills: `open-pr` (open a pull request), `rebase-branch` (bring a branch up to date with its base), `asd-ste100` (Simplified Technical English).
+Skills: `open-pr` (open a pull request), `rebase-branch` (bring a branch up to date with its base), and `asd-ste100` (Simplified Technical English, installed as a plugin).
 
 Commands: `/new-worktree` (a worktree and branch for one task).
 
