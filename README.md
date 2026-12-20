@@ -209,9 +209,10 @@ Need to add a new part of the README that describes how to setup on a branch new
 1. symlink zshenv file
 2. Install HomeBrew
 3. Install Brew file with `brew bundle install --file=Brewfile`
-4. git submodule update --init --recursive
-5. Navigate to .config/zsh/.oh-my-zsh
-6. Run tools/upgrade.sh
-7. Install p10k (git clone --depth=1 https://github.com/romkatv/powerlevel10k.git ${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/themes/powerlevel10k) (config should be loaded automatically by restarting terminal)
-8. Install SDKMan (curl -s "https://get.sdkman.io" | bash)
+4. git submodule update --init --recursive (installs oh-my-zsh, powerlevel10k, tpm and the yazi flavor at the versions this repo pins)
+5. Install SDKMan (curl -s "https://get.sdkman.io" | bash)
+
+Updating oh-my-zsh and the other submodules: oh-my-zsh's own auto-update is turned off in `.zshrc`.
+Run `scripts/macos/update.sh`, which moves every submodule to its latest upstream commit.
+Then review the changes with `git status` in `~/.config` and commit them.
 
