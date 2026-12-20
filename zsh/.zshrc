@@ -196,9 +196,6 @@ fi
 # Activate zsh-autosuggestions
 source $HOMEBREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh
 
-# Custom aliases
-alias nn="nvim -c NewNote"
-
 # Yazi function to change current directory to selected
 function yy() {
   local tmp="$(mktemp -t "yazi-cwd.XXXXXX")"
