@@ -54,3 +54,5 @@ Tokyonight (Night variant) is the shared colourscheme across Neovim, WezTerm, tm
 ## Claude Code settings
 
 `~/.claude/settings.json` is generated: `claude/apply.sh` deep-merges `claude/settings.json` (shared) with `claude/settings.local.json` (this machine, ignored by git). Edit the source files, never the generated one.
+
+`claude/CLAUDE.md` holds the rules every Claude Code session follows on every machine. `apply.sh` adds an `@~/.config/claude/CLAUDE.md` import to `~/.claude/CLAUDE.md`, which otherwise stays local to the machine.
