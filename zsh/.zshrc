@@ -14,7 +14,9 @@ export ZSH="$XDG_CONFIG_HOME/zsh/.oh-my-zsh"
 # Required for HomeBrew to work correctly
 # Needs to be executed early on for terminal enviornment to launch and work correctly
 # Set HOMEBREW_PREFIX in .zshenv.local on a machine where Homebrew is not in /opt/homebrew
-eval "$("${HOMEBREW_PREFIX:-/opt/homebrew}/bin/brew" shellenv)"
+if [[ "$OSTYPE" == darwin* ]]; then
+  eval "$("${HOMEBREW_PREFIX:-/opt/homebrew}/bin/brew" shellenv)"
+fi
 
 # Set name of the theme to load --- if set to "random", it will
 # load a random theme each time oh-my-zsh is loaded, in which case,
@@ -75,7 +77,9 @@ zstyle ':omz:update' mode disabled  # updated from scripts/macos/update.sh, see 
 # HIST_STAMPS="mm/dd/yyyy"
 
 # Would you like to use another custom folder than $ZSH/custom?
-# ZSH_CUSTOM=/path/to/new-custom-folder
+# Use zsh/custom in this repo (holds the powerlevel10k submodule) instead of the
+# custom folder inside the oh-my-zsh submodule
+ZSH_CUSTOM="$XDG_CONFIG_HOME/zsh/custom"
 
 # Which plugins would you like to load?
 # Standard plugins can be found in $ZSH/plugins/
@@ -89,7 +93,12 @@ plugins=(
 
 # Plugin configuration
 # Plugin config variables must go here (before sourcing oh-my-zsh.sh)
-ZSH_TMUX_AUTOSTART=true
+# Autostart tmux on macOS only (on Arch/Hyprland, windows are managed by the compositor)
+if [[ "$OSTYPE" == darwin* ]]; then
+  ZSH_TMUX_AUTOSTART=true
+else
+  ZSH_TMUX_AUTOSTART=false
+fi
 
 # Skip oh-my-zsh's completion security audit (compaudit). Safe on a single-user
 # machine and avoids an extra fpath scan on every startup.
@@ -180,22 +189,30 @@ alias ls="eza -alF --color=always --sort=size | grep -v /" # lists only files so
 alias lt="eza -al --sort=modified" # lists everything sorted by time updated
 
 # Activate sdkman
-source "$HOME/.sdkman/bin/sdkman-init.sh"
+[[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"
 
 # Activate pyenv — lazy-loaded to keep shell startup fast.
 # `python` is managed by mise (activated below); pyenv's own init is deferred
 # until the first time you actually run `pyenv`, at which point this stub
 # replaces itself with the real thing.
+# (on Arch, pyenv is installed to ~/.pyenv rather than by Homebrew)
+export PYENV_ROOT="$HOME/.pyenv"
+[[ -d $PYENV_ROOT/bin ]] && export PATH=$PYENV_ROOT/bin:$PATH
 if command -v pyenv >/dev/null 2>&1; then
   pyenv() {
     unset -f pyenv
-    eval "$(command pyenv init -)"
+    eval "$(command pyenv init - zsh)"
     pyenv "$@"
   }
 fi
 
-# Activate zsh-autosuggestions
-source $HOMEBREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+# Activate zsh-autosuggestions (Homebrew on macOS, pacman on Arch)
+if [[ "$OSTYPE" == darwin* ]]; then
+  source $HOMEBREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+else
+  source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
+fi
+
 
 # Yazi function to change current directory to selected
 function yy() {
@@ -218,15 +235,24 @@ export KIND_EXPERIMENTAL_PROVIDER=podman # Set Kind to use Podman provider
 # are provided by mise, so we only stub the `nvm` command itself: the first
 # time you run `nvm`, this replaces itself with the real nvm (which sources
 # nvm.sh, applying any .nvmrc auto-use at that point) and re-runs your command.
-export NVM_DIR="$HOME/.nvm"
-if [ -s "/opt/homebrew/opt/nvm/nvm.sh" ]; then
+# macOS: nvm installed by Homebrew; Arch: nvm git-cloned into ~/.config/nvm
+if [[ "$OSTYPE" == darwin* ]]; then
+  export NVM_DIR="$HOME/.nvm"
+  _nvm_sh="${HOMEBREW_PREFIX:-/opt/homebrew}/opt/nvm/nvm.sh"
+  _nvm_completion="${HOMEBREW_PREFIX:-/opt/homebrew}/opt/nvm/etc/bash_completion.d/nvm"
+else
+  export NVM_DIR="$HOME/.config/nvm"
+  _nvm_sh="$NVM_DIR/nvm.sh"
+  _nvm_completion="$NVM_DIR/bash_completion"
+fi
+if [ -s "$_nvm_sh" ]; then
   nvm() {
     unset -f nvm
-    \. "/opt/homebrew/opt/nvm/nvm.sh"  # This loads nvm
-    [ -s "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm" ] && \. "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm"  # nvm bash completion
+    \. "$_nvm_sh"  # This loads nvm
+    [ -s "$_nvm_completion" ] && \. "$_nvm_completion"  # nvm bash completion
     nvm "$@"
   }
 fi
 
 # TODO: Create a conditional to check ohmyzsh is installed, if not, install it
-eval "$(mise activate zsh)"
+command -v mise >/dev/null 2>&1 && eval "$(mise activate zsh)"
