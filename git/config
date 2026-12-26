@@ -6,8 +6,12 @@
 [gpg]
 	format = ssh
 [gpg "ssh"]
-	program = /Applications/1Password.app/Contents/MacOS/op-ssh-sign
+	# Linux (Arch) path to 1Password's signer; macOS overrides it in macos.gitconfig
+	program = /opt/1Password/op-ssh-sign
 	allowedSignersFile = ~/.ssh/allowed_signers
+# git has no OS condition, so match repos under the macOS home root (/Users/)
+[includeIf "gitdir:/Users/"]
+	path = macos.gitconfig
 [commit]
 	gpgsign = true
 [tag]
@@ -19,3 +23,12 @@
 # https://difftastic.wilfred.me.uk/git.html
 [diff]
 	external = difft
+[core]
+	eol = lf
+	autocrlf = false
+[fsck]
+	zeroPaddedFilemode = ignore
+[fetch "fsck"]
+	zeroPaddedFilemode = ignore
+[receive "fsck"]
+	zeroPaddedFilemode = ignore
