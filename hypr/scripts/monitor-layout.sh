@@ -2,10 +2,10 @@
 # Pick a workspace layout for whatever monitors are connected.
 #
 # Default setup (DP-1 + DP-2 both connected):
-#     workspaces 1-4 -> DP-1, workspaces 5-8 -> DP-2
+#     workspaces 1-5 -> DP-1, workspaces 6-10 -> DP-2
 #
 # Fallback (anything else, e.g. a single HDMI monitor):
-#     workspaces 1-8 are split evenly across the connected monitors,
+#     workspaces 1-10 are split evenly across the connected monitors,
 #     left to right.
 #
 # The rules are written to modules/workspaces.generated.lua (loaded by
@@ -25,10 +25,10 @@ set -uo pipefail
 
 CONFIG_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/hypr"
 GENERATED="$CONFIG_DIR/modules/workspaces.generated.lua"
-WORKSPACE_COUNT=8
+WORKSPACE_COUNT=10
 
 # Default layout: monitor -> space-separated workspaces
-declare -A DEFAULT_LAYOUT=( [DP-1]="1 2 3 4" [DP-2]="5 6 7 8" )
+declare -A DEFAULT_LAYOUT=( [DP-1]="1 2 3 4 5" [DP-2]="6 7 8 9 10" )
 DEFAULT_ORDER=( DP-1 DP-2 )
 
 # Filled in by build_layout
