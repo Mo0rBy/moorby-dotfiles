@@ -43,7 +43,7 @@ The same checkout is used on macOS and on Arch Linux with Hyprland. `hypr/` and 
 - WezTerm: `wezterm.target_triple` selects macOS fullscreen or Wayland settings.
 - git: git has no OS condition, so `git/config` holds the Linux 1Password signer and `[includeIf "gitdir:/Users/"]` loads `git/macos.gitconfig` for repos under the macOS home root.
 
-`hypr/modules/workspaces_generated.lua` is written at login by `hypr/scripts/monitor-layout.sh` (bash, no dependencies beyond hyprctl) for the connected monitors and is not committed. Rerun the script by hand after changing monitors.
+`hypr/modules/workspaces.generated.lua` is written at login by `hypr/scripts/monitor-layout.sh` (bash, no dependencies beyond hyprctl) for the connected monitors and is not committed. Rerun the script by hand after changing monitors.
 
 ## Neovim layout
 

@@ -8,7 +8,7 @@
 #     workspaces 1-8 are split evenly across the connected monitors,
 #     left to right.
 #
-# The rules are written to modules/workspaces_generated.lua (loaded by
+# The rules are written to modules/workspaces.generated.lua (loaded by
 # windows_and_workspaces.lua) and Hyprland is reloaded when they change.
 #
 # Runs once at login (hyprland.start in modules/programs.lua). Monitors are not
@@ -24,7 +24,7 @@
 set -uo pipefail
 
 CONFIG_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/hypr"
-GENERATED="$CONFIG_DIR/modules/workspaces_generated.lua"
+GENERATED="$CONFIG_DIR/modules/workspaces.generated.lua"
 WORKSPACE_COUNT=8
 
 # Default layout: monitor -> space-separated workspaces
