@@ -61,6 +61,7 @@ Layers: W workspace `CLAUDE.md`, R repository `CLAUDE.md`, L `CLAUDE.local.md`.
 | style.shell-in-code | Multi-line strings, one statement per line, a string builder for conditional parts | Shell commands built in code | R | "Groovy: a `\"\"\"` GString with `stripIndent()`." |
 | style.long-flags | Long-form commands and flags in anything committed | Command style | R | "Short flags are fine in examples." |
 | style.lint-format | One tool lints and formats where it can; hooks format, CI checks | Linter and formatter split | R | "Spotless formats, CodeNarc lints, its layout rules off." |
+| style.file-naming | A role marker goes between dots: `<name>.<role>.<ext>` | File names | R | "Use a `_generated` suffix, which the build tool expects." |
 
 ## docs.* (`rules/docs.md`)
 

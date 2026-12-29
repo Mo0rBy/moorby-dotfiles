@@ -51,6 +51,14 @@ Where one tool can both lint and format a language, use it. Split the two jobs o
 
 Normally overridden in: repository.
 
+### style.file-naming  (default, overridable)
+
+When a file name marks the role of the file, put the marker between dots: `<name>.<role>.<ext>`. Write `workspaces.generated.lua`, not `workspaces_generated.lua` or `workspaces-generated.lua`. Examples of role markers are `generated`, `local`, `test` and `example`.
+
+Keep the separator that a tool or a language needs. For example, a file that Lua `require` or Python `import` loads cannot have a dot in its module name.
+
+Normally overridden in: repository.
+
 ## Principles
 
 - **Overridable values.** Make values in shared code overridable, with defaults that fit the systems around them. Keep a derived default derived, and store only the override.
