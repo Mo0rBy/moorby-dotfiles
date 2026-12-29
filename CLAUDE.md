@@ -33,13 +33,13 @@ The README has a `<!-- toc -->` block maintained by the `markdown-toc` pre-commi
 `~/.zshenv` is a symlink to `zsh/.zshenv`, which sets `XDG_CONFIG_HOME` and points `ZDOTDIR` at `zsh/`. All other zsh config is loaded from `zsh/`. `zsh/.zshrc` uses oh-my-zsh from the submodule with the powerlevel10k theme (`zsh/.p10k.zsh`). `ZSH_CUSTOM` points at `zsh/custom`, where the powerlevel10k submodule lives, not at the custom folder inside the oh-my-zsh submodule.
 
 Shell startup time has been deliberately optimised. Preserve these patterns when editing `.zshrc`:
-- `nvm` and `pyenv` are lazy stubs that load the real tool on first call; mise (`mise/`) is the actual version manager for node and python.
+- mise is the only language version manager (node, python and more); do not add nvm, pyenv or sdkman back.
 - A `compinit` shim is defined before sourcing oh-my-zsh so the completion dump is reused unless it is missing or older than 24h.
 
 ## macOS and Arch Linux
 
 The same checkout is used on macOS and on Arch Linux with Hyprland. `hypr/` and `waybar/` are Linux-only. Shared files pick OS-specific values inline, so no per-machine setup is needed:
-- zsh: `[[ "$OSTYPE" == darwin* ]]` selects Homebrew paths and tmux autostart (on for macOS, off for Arch). Tools that are not installed on a machine (sdkman, mise, cargo) are skipped.
+- zsh: `[[ "$OSTYPE" == darwin* ]]` selects Homebrew paths and tmux autostart (on for macOS, off for Arch). Tools that are not installed on a machine (mise, cargo) are skipped.
 - WezTerm: `wezterm.target_triple` selects macOS fullscreen or Wayland settings.
 - git: git has no OS condition, so `git/config` holds the Linux 1Password signer and `[includeIf "gitdir:/Users/"]` loads `git/macos.gitconfig` for repos under the macOS home root.
 
