@@ -209,8 +209,7 @@ My `.zshrc` file contains some aliases for these CLI tools, so you must make sur
 - [zoxide](https://github.com/ajeetdsouza/zoxide) (a better `cd` command)
 - [fzf](https://github.com/junegunn/fzf) (a really nice fuzzyfinder tool)
 - [ripgrep](https://github.com/BurntSushi/ripgrep) (a better `grep` command)
-- [sdkman](https://sdkman.io/) (helps to install and organize SDK's (JDK's, Maven, Gradle, etc))
-- [pyenv](https://github.com/pyenv/pyenv) (tool that helps to manage multiple python versions)
+- [mise](https://mise.jdx.dev/) (manages language runtimes such as node and python)
 - [silicon](https://github.com/Aloxaf/silicon) (allows you to take nice screenshots of code)
 - [yazi](https://yazi-rs.github.io/) (a terminal file explorer (similar to Ranger)
 
@@ -233,7 +232,7 @@ Need to add a new part of the README that describes how to setup on a branch new
 2. Install HomeBrew
 3. Install Brew file with `brew bundle install --file=Brewfile`
 4. git submodule update --init --recursive (installs oh-my-zsh, powerlevel10k, tpm and the yazi flavor at the versions this repo pins)
-5. Install SDKMan (curl -s "https://get.sdkman.io" | bash)
+5. Install the language runtimes with mise, for example `mise use --global java maven`
 
 Updating oh-my-zsh and the other submodules: oh-my-zsh's own auto-update is turned off in `.zshrc`.
 Run `scripts/macos/update.sh`, which moves every submodule to its latest upstream commit.
