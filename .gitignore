@@ -78,3 +78,6 @@ hypr/modules/workspaces.generated.lua
 
 !waybar
 !waybar/**
+
+!fontconfig
+!fontconfig/**
