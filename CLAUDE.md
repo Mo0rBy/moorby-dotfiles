@@ -38,7 +38,7 @@ Shell startup time has been deliberately optimised. Preserve these patterns when
 
 ## macOS and Arch Linux
 
-The same checkout is used on macOS and on Arch Linux with Hyprland. `hypr/` and `waybar/` are Linux-only. Shared files pick OS-specific values inline, so no per-machine setup is needed:
+The same checkout is used on macOS and on Arch Linux with Hyprland. `hypr/`, `waybar/` and `rofi/` are Linux-only. Shared files pick OS-specific values inline, so no per-machine setup is needed:
 - zsh: `[[ "$OSTYPE" == darwin* ]]` selects Homebrew paths and tmux autostart (on for macOS, off for Arch). Tools that are not installed on a machine (mise, cargo) are skipped.
 - WezTerm: `wezterm.target_triple` selects macOS fullscreen or Wayland settings.
 - git: git has no OS condition, so `git/config` holds the Linux 1Password signer and `[includeIf "gitdir:/Users/"]` loads `git/macos.gitconfig` for repos under the macOS home root.

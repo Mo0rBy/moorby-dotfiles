@@ -1,7 +1,8 @@
 -- Programs (globals, used by keybinds.lua)
 
 PROGRAMS = {
-    menu               = "hyprlauncher",
+    menu               = "rofi -show drun",
+    powerMenu          = CONFIG_DIR .. "/scripts/power-menu.sh",
     statusBar          = "waybar",
     notificationCenter = "swaync",
     fileManager        = "dolphin",
