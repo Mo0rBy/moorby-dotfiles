@@ -2,7 +2,7 @@
     "layer": "top",
     "modules-left": ["hyprland/workspaces", "group/media"],
     "modules-center": ["clock"],
-    "modules-right": ["hyprland/submap", "group/volume", "battery", "bluetooth", "network", "cpu", "memory"],
+    "modules-right": ["hyprland/submap", "group/volume", "battery", "bluetooth", "network", "cpu", "memory", "custom/power"],
     "hyprland/window": {
         "max-length": 50
     },
@@ -98,6 +98,11 @@
     "custom/media-animation": {
       "exec": "~/.config/waybar/custom_modules/media/media-animation.sh",
       "tooltip": false,
+    },
+    "custom/power": {
+      "format": "󰐥",
+      "tooltip-format": "Power menu",
+      "on-click": "exec ~/.config/hypr/scripts/power-menu.sh"
     },
     "custom/media-time": {
       "exec": "~/.config/waybar/custom_modules/media/media-time.sh",

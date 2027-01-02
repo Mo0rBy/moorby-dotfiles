@@ -1,0 +1,71 @@
+@theme "/dev/null"
+
+configuration {
+    modi: "drun,run,window";
+    show-icons: true;
+    drun-display-format: "{name}";
+    font: "Cousine Nerd Font 13";
+}
+
+* {
+    bg: #1a1b26;
+    bg-alt: #292e42;
+    fg: #c0caf5;
+    fg-dim: #565f89;
+    accent: #7aa2f7;
+
+    background-color: transparent;
+    text-color: @fg;
+}
+
+window {
+    width: 600px;
+    background-color: @bg;
+    border: 2px;
+    border-color: @accent;
+    border-radius: 8px;
+    padding: 12px;
+}
+
+inputbar {
+    children: [ entry ];
+    spacing: 8px;
+    padding: 8px;
+    background-color: @bg-alt;
+    border-radius: 6px;
+}
+
+listview {
+    lines: 8;
+    spacing: 4px;
+    margin: 12px 0 0 0;
+}
+
+element {
+    padding: 6px 8px;
+    spacing: 8px;
+    border-radius: 6px;
+}
+
+element selected {
+    background-color: @accent;
+    text-color: @bg;
+}
+
+element-text, element-icon {
+    text-color: inherit;
+}
+
+element-icon {
+    size: 20px;
+}
+
+entry {
+    text-color: @fg;
+    cursor-color: @accent;
+}
+
+element normal.normal, element alternate.normal {
+    background-color: transparent;
+    text-color: @fg;
+}

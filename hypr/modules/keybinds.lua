@@ -13,6 +13,7 @@ bind("B", hl.dsp.exec_cmd(p.webBrowser))
 -- bind("S", ...) waybar/launch.sh: the old .conf bound this, but the script does not exist
 bind("F", hl.dsp.window.fullscreen())
 bind("L", hl.dsp.exec_cmd("pidof hyprlock || hyprlock"))
+bind("X", hl.dsp.exec_cmd(p.powerMenu))
 
 -- Example binds, see https://wiki.hypr.land/configuring/core/binds/ for more
 bind("C", hl.dsp.window.close())

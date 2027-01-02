@@ -35,6 +35,7 @@ window#waybar {
 #network,
 #cpu,
 #memory,
+#custom-power,
 #volume {
   border-radius: 8px;
   padding: 5px 8px;
